@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+body {
+  margin: 0;
+  overflow: hidden;
+  background-color: #000;
+  font-family: 'Inter', sans-serif;
+}
+
+/* Animations for Weapon Deployments */
+.anim-missile {
+  animation: missileFall 1s ease-in forwards;
+}
+
+.anim-jet {
+  animation: jetFlyover 1.5s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+.anim-drone {
+  animation: droneHover 2s ease-in-out forwards;
+}
+
+.anim-tank {
+  animation: tankRollIn 1.5s cubic-bezier(0.18, 0.89, 0.32, 1.28) forwards;
+}
+
+.anim-boat {
+  animation: boatFloatIn 2s ease-out forwards;
+}
+
+@keyframes missileFall {
+  0% { transform: translateY(-800px) scale(0.5) rotate(45deg); opacity: 0; }
+  10% { opacity: 1; }
+  90% { transform: translateY(-20px) scale(1.2) rotate(45deg); opacity: 1; }
+  100% { transform: translateY(0) scale(0) rotate(45deg); opacity: 0; }
+}
+
+@keyframes jetFlyover {
+  0% { transform: translate(-800px, -200px) scale(0.8) rotate(15deg); opacity: 0; }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { transform: translate(800px, 200px) scale(1) rotate(15deg); opacity: 0; }
+}
+
+@keyframes droneHover {
+  0% { transform: translateY(-400px) scale(0.8); opacity: 0; }
+  30% { transform: translateY(-100px) scale(1.2); opacity: 1; }
+  70% { transform: translateY(-120px) scale(1.1); opacity: 1; }
+  100% { transform: translateY(0) scale(0); opacity: 0; }
+}
+
+@keyframes tankRollIn {
+  0% { transform: translateX(-300px) scale(0.5); opacity: 0; filter: blur(5px); }
+  100% { transform: translateX(0) scale(1.5); opacity: 1; filter: blur(0); }
+}
+
+@keyframes boatFloatIn {
+  0% { transform: translateY(200px) scale(0.5); opacity: 0; }
+  50% { transform: translateY(-20px) scale(1.5); opacity: 1; }
+  100% { transform: translateY(0) scale(1.2); opacity: 1; }
+}
+
+.explosion-ring {
+  animation: explodeOut 1s ease-out forwards;
+}
+
+@keyframes explodeOut {
+  0% { transform: scale(0); opacity: 1; border-width: 10px; }
+  100% { transform: scale(5); opacity: 0; border-width: 0px; }
+}
