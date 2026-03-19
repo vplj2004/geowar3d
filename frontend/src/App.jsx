@@ -4,7 +4,8 @@ import GlobeView from './components/GlobeView';
 import Sidebar from './components/Sidebar';
 import TopBar from './components/TopBar';
 
-const socket = io('http://localhost:3001');
+const BACKEND_URL = import.meta.env.VITE_BACKEND_URL || 'http://localhost:3001';
+const socket = io(BACKEND_URL);
 
 function App() {
   const [gameState, setGameState] = useState({ players: {}, territories: {} });
